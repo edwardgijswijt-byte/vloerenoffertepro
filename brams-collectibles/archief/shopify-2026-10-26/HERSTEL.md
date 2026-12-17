@@ -18,6 +18,30 @@ deze map.
 | `verzending.json` | zones, landen en tarieven |
 | `winkel.json` | instellingen: domein en DNS, thema, locatie, bedrijfsgegevens |
 
+## Nog te doen vóór het sluiten: 22 bestanden die alleen in Shopify staan
+
+Deze afbeeldingen staan niet in het archief, omdat Shopify's CDN vanuit de
+werkomgeving niet bereikbaar is. Na het sluiten bestaan de links niet meer.
+`shopify-bestanden-urls.txt` heeft ze: het logo in de kopregel (`lbram_logo.png`),
+de vier pictogrammen van "Waarom bij Brams", het oude kopbeeld, en de 14
+collectiebeelden (1600x1600, in de oude stijl, van vóór de nieuwe productfoto's).
+
+Op een computer met internet, vanuit de hoofdmap van de repo:
+
+```
+mkdir -p brams-collectibles/archief/shopify-2026-10-26/shopify-bestanden
+cd brams-collectibles/archief/shopify-2026-10-26/shopify-bestanden
+while read naam url; do curl -sSL -o "$naam" "$url"; done < ../shopify-bestanden-urls.txt
+ls | wc -l        # moet 22 zijn
+```
+
+Daarna de map committen en pushen. Zonder deze stap is niets onherstelbaar kwijt: de
+pictogrammen en het kopbeeld zijn te maken met `sjablonen/pictogrammen.py` en
+`sjablonen/hero.py`, en de collectiebeelden met `sjablonen/productbeeld.py` uit de
+opnames in het register. Het is wel veel minder werk om ze nu te downloaden dan om
+ze later opnieuw te maken, en het logo is een handmatig geüpload bestand zonder
+bron in de repo.
+
 ## Twee dingen die niet kloppen met de winkel zoals hij stond
 
 1. **De gewone Pitch Black ETB** (`BC-PB-ETB`) had in Shopify drie foto's, maar
